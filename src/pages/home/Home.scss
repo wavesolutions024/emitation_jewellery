@@ -1,0 +1,32 @@
+.parent_strip {
+  background: var(--accent);
+  padding: 10px 0;
+
+  .cont_strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+
+    p {
+      color: var(--bg);
+      max-width: 100%;
+      text-align: center;
+      letter-spacing: normal;
+      word-spacing: normal;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .parent_strip .cont_strip p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 360px) {
+  .parent_strip .cont_strip p {
+    font-size: 12px;
+  }
+}

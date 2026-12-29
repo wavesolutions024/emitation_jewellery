@@ -1,0 +1,97 @@
+.culture_parent {
+  padding-bottom: 80px;
+  background: var(--bg);
+
+
+  .culture_cont {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .culture_card {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    border-radius: calc(var(--unit));
+    
+  }
+
+  .culture_image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .culture_overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, transparent 24%, rgba(0, 0, 0, 0.558) 60%, rgba(0, 0, 0, 0.96) 100%);
+  }
+
+  .culture_content {
+    position: absolute;
+    right: 14px;
+    bottom: 18px;
+    left: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--white);
+    text-align: center;
+
+    h3 {
+      margin: 0 0 8px;
+      color: var(--white);
+      opacity: 0.8;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      line-height: 1.1;
+    }
+
+    a {
+      color: rgba(198, 155, 98, 0.78);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+
+      span {
+        display: inline-block;
+        margin-left: 4px;
+        font-size: 17px;
+        line-height: 0;
+        transform: translateY(1px);
+      }
+    }
+  }
+
+  .culture_card:hover .culture_image {
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 1000px) {
+  .culture_parent .culture_cont {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .culture_parent {
+    padding-bottom: 40px;
+
+    .culture_cont {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .culture_card {
+      height: 280px;
+    }
+  }
+}

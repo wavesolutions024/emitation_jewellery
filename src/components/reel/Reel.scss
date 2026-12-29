@@ -1,0 +1,171 @@
+.reel_parent {
+  padding-bottom: 80px;
+  background: var(--bg);
+
+  .reel_cont {
+    min-width: 0;
+  }
+
+  .reel_swiper {
+    width: 100%;
+    padding: 0 30px;
+  }
+
+  .reel_card {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+    border: 0;
+    border-radius: var(--unit);
+    background: var(--bg);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 3px;
+    }
+
+    &:hover .reel_image {
+      transform: scale(1.04);
+    }
+
+    &:hover .reel_play_icon {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+  }
+
+  .reel_image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .reel_icon {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 6px;
+    background: rgba(48, 37, 42, 0.35);
+    color: var(--white);
+    font-size: 20px;
+    pointer-events: none;
+  }
+
+  .reel_play_icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    background: rgba(48, 37, 42, 0.48);
+    color: var(--white);
+    font-size: 24px;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease;
+  }
+
+  .reel_swiper .swiper-button-prev,
+  .reel_swiper .swiper-button-next {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    color: var(--accent);
+
+    &::after {
+      font-size: 15px;
+      font-weight: 700;
+    }
+  }
+
+  .reel_swiper .swiper-button-disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.reel_lightbox {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.reel_lightbox_backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgba(20, 15, 17, 0.78);
+  backdrop-filter: blur(3px);
+  cursor: pointer;
+}
+
+.reel_lightbox_content {
+  position: relative;
+  z-index: 1;
+  width: min(420px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  border-radius: var(--unit);
+  background: var(--black);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.35);
+}
+
+.reel_lightbox_video {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 48px);
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
+
+.reel_lightbox_close {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: rgba(20, 15, 17, 0.55);
+  color: var(--white);
+  cursor: pointer;
+  font-size: 22px;
+
+  &:focus-visible {
+    outline: 2px solid var(--accent2);
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 520px) {
+  .reel_parent .reel_swiper {
+    padding: 0 22px;
+  }
+
+  .reel_lightbox {
+    padding: 16px;
+  }
+}
