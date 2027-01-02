@@ -160,6 +160,7 @@ const Header = ({ cartCount, onCartOpen }) => {
               className="header_cart"
               type="button"
               aria-label={`My Cart, ${cartCount} items`}
+              disabled={cartCount === 0}
               onClick={onCartOpen}
             >
               <IoCartOutline aria-hidden="true" />
